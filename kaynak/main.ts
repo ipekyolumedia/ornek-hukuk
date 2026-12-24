@@ -108,7 +108,7 @@ function kur() {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.to(yaka, { o: 1, duration: 1.7, ease: "power3.inOut", onUpdate: yakaCiz });
   gsap.from(".gomlek a", { opacity: 0, y: -12, stagger: .07, delay: 1.2, duration: .5 });
-  document.fonts.ready.then(() => { const sp = new SplitText(".cubbe h1", { type: "lines", mask: "lines" }); gsap.from(sp.lines, { yPercent: 110, duration: 1, stagger: .12, delay: .5, ease: "power4.out", onComplete: () => sp.revert() }); gsap.from(".cubbe .alt", { opacity: 0, y: 18, duration: .8, delay: 1.1 }); gsap.from(".etiket", { rotation: -9, opacity: 0, duration: .9, delay: 1.5, ease: "back.out(2)" }); ScrollTrigger.refresh(); });
+  document.fonts.ready.then(() => { const sp = new SplitText(".cubbe h1", { type: "lines", mask: "lines" }); gsap.from(sp.lines, { yPercent: 110, duration: 1, stagger: .12, delay: .5, ease: "power4.out" }); gsap.from(".cubbe .alt", { opacity: 0, y: 18, duration: .8, delay: 1.1 }); gsap.from(".etiket", { rotation: -9, opacity: 0, duration: .9, delay: 1.5, ease: "back.out(2)" }); ScrollTrigger.refresh(); });
   ScrollTrigger.create({ trigger: ".cubbe", start: "top top", end: "bottom top", onUpdate: (e: any) => { if (e.progress > 0.01) { gsap.killTweensOf(yaka); yaka.o = 1 + e.progress * .55; yakaCiz(); } } });
   gsap.from(".kart", { x: 160, duration: 1.1, stagger: .09, ease: "power3.out", scrollTrigger: { trigger: ".ekip", start: "top 70%" } });
 }
